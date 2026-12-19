@@ -20,6 +20,7 @@ function Pomodoro (){
     const intervaloId = useRef(null)
     const minutosDeRef = useRef(0)
     const segundosRef = useRef(0)
+    const audio = useRef(new Audio("/sonido.mp3"))
     //manejando el tiempo para empezar
     //null significa que no hay nada literalmente contenido en ese valor, es como decir, la caja esta vacia
     //por ejemplo setInterval guarda un ID cuando usas clearInterval(intervalo.current) es porque ya intervalo tiene
@@ -46,8 +47,14 @@ function Pomodoro (){
                 setSegundos((prevSegundos)=> prevSegundos - 1)
 
             } else if (segundosRef.current === 0 && minutosDeRef.current === 0) {
+                clearInterval(intervaloId.current);
+                intervaloId.current = null;
+                setActivo(false);
                 setSegundos(0)
                 setMinutos(0)
+
+                audio.current.currentTime = 0
+                audio.current.play()
                 }
             },1000)
             
@@ -65,6 +72,9 @@ function Pomodoro (){
         clearInterval(intervaloId.current)
         intervaloId.current = null
        }
+
+       audio.current.pause()
+       audio.current.currentTime = 0
 
        if (activo) {
         setActivo(false)
